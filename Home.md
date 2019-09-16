@@ -15,11 +15,10 @@ Helm charts are simply the manifest files as templates and substitutable values 
  
 ## Helm Deployment to Kubernetes
 Helm has two components
-W
 - Helm CLI => This is installed on Client Desktops/VMs as native OS package and is used to create Helm chart, and package.
 - Tiller => This is Helm Server side component and is installed to K8s as POD. On recieving the helm install command, the tiller translates the templates yaml files into baked manifests files, then installs the application using the manifests.
 
-With `helm install <package>` command, User is able to save number of kubectl command typing, and also maintains what releases are installed for future references and rollback requirements.
+With `helm install <package>` command, User is able to save number of `kubectl` command typing, and Helm also maintains what releases are installed for future references and rollback requirements.
 
 ## Helm Chart in Spinnaker 
 
