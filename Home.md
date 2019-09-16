@@ -18,9 +18,12 @@ Helm has two components
 - Helm CLI => This is installed on Client Desktops/VMs as native OS package and is used to create Helm chart, and package.
 - Tiller => This is Helm Server side component and is installed to K8s as POD. On recieving the helm install command, the tiller translates the templates yaml files into baked manifests files, then installs the application using the manifests.
 
-With `helm install <package>` command, User is able to save number of `kubectl` command typing, and Helm also maintains what releases are installed for future references and rollback requirements.
+With `helm install <package>` command, User is able to save typing number of `kubectl` commands, and Helm also maintains what releases are installed for future references and rollback requirements.
 
 ## Helm Chart in Spinnaker 
 
+When it comes to using Helm charts in Spinnaker, we will use helmil CLI for crating package, Spinnaker will use the `helm template` command internally to convert the  package into baked manifest files before deploying. Spinnaker uses kubectl interface to connect with K8s, instead of Tiller service. Technically `helm list` command will not show anything installed by Spinnaker, because this command populates the releases installed by Tiller.
 
-
+## Why Helm with Spinnaker, not with Tiller
+- Helm does plain vanila deployment, and rollback to previous versions. It does not provide any advanced deployments like Canary, Blue-Green deployments. On the other hand, Spinnaker is a purpose built tool for Deployment, encompassing the advanced features of deployments like Blue-Green, Rolling update, and Canary deployment.
+- Helm install command plainly instructs the Tiller deploy package. It does not report back if the deployment failed or succeeded. However, Spinnaker has the ability to continuously track the status of Deployment and report back the success/failure result. It also gives UI information about the deployment like replicas, service and infrastructure information.
