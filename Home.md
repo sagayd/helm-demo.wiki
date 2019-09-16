@@ -27,3 +27,14 @@ When it comes to using Helm charts in Spinnaker, we will use helmil CLI for crat
 ## Why Helm with Spinnaker, not with Tiller
 - Helm does plain vanila deployment, and rollback to previous versions. It does not provide any advanced deployments like Canary, Blue-Green deployments. On the other hand, Spinnaker is a purpose built tool for Deployment, encompassing the advanced features of deployments like Blue-Green, Rolling update, and Canary deployment.
 - Helm install command plainly instructs the Tiller deploy package. It does not report back if the deployment failed or succeeded. However, Spinnaker has the ability to continuously track the status of Deployment and report back the success/failure result. It also gives UI information about the deployment like replicas, service and infrastructure information.
+
+## Deploying Helm Package with Spinnaker
+The procedure is,
+   - Create Helm chart (`helm create <chart-name>`)
+   - Package Helm chart (`helm package <chart-name>`)
+   - Publish the chart to Binary repository (AWS S3, GCP Bucket, Jfrog Artifactory, GitHub, etc)
+   - Spinnaker Pipeline
+     -- Create Pipeline (PL) 
+     -- Create PL step: Configure (GitHub Artifact - tar.gz)
+     -- Create PL step: Bake the Helm chart (from artifact - tar.gz), with optional override values file
+     -- Create PL step: Deploy the baked manifests into K8s
