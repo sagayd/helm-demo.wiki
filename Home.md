@@ -38,3 +38,4 @@ The procedure is,
      -- Create PL step: Configure (GitHub Artifact - tar.gz)
      -- Create PL step: Bake the Helm chart (from artifact - tar.gz), with optional override values file
      -- Create PL step: Deploy the baked manifests into K8s
+![PL_Config](/home/saga/Pictures/Selection_002.png)
