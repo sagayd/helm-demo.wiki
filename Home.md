@@ -38,4 +38,28 @@ The procedure is,
      -- Create PL step: Configure (GitHub Artifact - tar.gz)
      -- Create PL step: Bake the Helm chart (from artifact - tar.gz), with optional override values file
      -- Create PL step: Deploy the baked manifests into K8s
-![PL_Config](/home/saga/Pictures/Selection_002.png)
+
+### Pre-requisites:
+It is required that you know 
+- How to create Docker image for your application
+- How to work with Helm charts - including Creating Helm chart package and publishing to any Binary repository.
+
+### Assumptions:
+- The docker image to be used in the K8s deployment, is already created and published into docker-hub.
+- We will use GitHub repository as Helm Chart store. The chart package <chart>.tar.gz is committed into gh-page branch of the git repo. The repo also contains the chart's base yaml files.
+
+## Using Helm in Spinnaker Pipeline
+Objective is to deploy a Helmchart package in a Github repo into a Kubernetes cluster environment.
+Note: Ensure to create a Spinnaker pipeline with a suitable name. The pipeline stages below are configured under this Pipeline.
+Step 1: Configuration Stage: The pipeline does require input parameters are defined in the Configurations stage as a requirement. 
+1.a) We would need to define which Chart are we going to deploy into our K8s environment. Let us define it in the Configuration stage under the `Expected Artifacts` section.
+    <<Expected Artifact Image Here>>
+   Kind: should be Github
+   File Path: should be the path inside the repository (not including the repository and branch information). Repository and branch information are captured in the section Automated Triggers.
+   Display name: You can give any name - choose a name you can relate with the repository artifact later. This will be referenced in the subsequent changes. 
+   Ensure to select `Use Default Artifact` field. This is mandatory to perform manual triggers. Otherwise, the pipeline will fail before even performing any action.
+   Under Default Artificat section, `Kind` should be GitHub, `Content URL` should be the complete GitHub API path and `Commit/Branch` should capture your Git branch where the file resides.
+Note: If you try to access the artifact URL via any browser, it should return Json output. In case the file is available on a branch, suffix the API url with `?ref=<branch>`. An example would be https://api.github.com/repos/sagayd/helm-demo/contents/helmchart/hello-world-0.1.0.tgz?ref=gh-pages. Use this URL just for testing in a browser. Your configuration `Content URL` will not include branch information.
+1.b) The Expected Artifact actually had just the file information. But the repository name and branch information for those Artifact is fetched from the repository mentioned in the ### Auromated Triggers section. Lets define them.
+<< Automated Trigger Image>>
+Type should be Git, Repo Type should be github, Organization User should be the repository owner, Project should be the reponame and Branch should be the branch containing the artifact. Artifact Contrains will include which artifacts defined in the Expected Artifact area, rely on this GitHub configuration; So choose your artifacts defined in the Expected Artifacts.
