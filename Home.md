@@ -51,7 +51,8 @@ It is required that you know
 ## Using Helm in Spinnaker Pipeline
 Objective is to deploy a Helmchart package in a Github repo into a Kubernetes cluster environment.
 Note: Ensure to create a Spinnaker pipeline with a suitable name. The pipeline stages below are configured under this Pipeline.
-Step 1: Configuration Stage: The pipeline does require input parameters are defined in the Configurations stage as a requirement. 
+#### Step 1: Configuration Stage: 
+The pipeline does require input parameters are defined in the Configurations stage as a requirement. 
 1.a) We would need to define which Chart are we going to deploy into our K8s environment. Let us define it in the Configuration stage under the `Expected Artifacts` section.
     <<Expected Artifact Image Here>>
    Kind: should be Github
