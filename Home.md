@@ -64,3 +64,17 @@ Note: If you try to access the artifact URL via any browser, it should return Js
 **1.b)** The Expected Artifact actually had just the file information. But the repository name and branch information for those Artifact is fetched from the repository mentioned in the ### Auromated Triggers section. Lets define them.  
 << Automated Trigger Image>>  
 Type should be Git, Repo Type should be github, Organization User should be the repository owner, Project should be the reponame and Branch should be the branch containing the artifact. Artifact Contrains will include which artifacts defined in the Expected Artifact area, rely on this GitHub configuration; So choose your artifacts defined in the Expected Artifacts.  
+**Step 2: Bake Stage:**  
+**Note:** This is the actual stage that Spinnaker uses Helm render with the help of `helm template` command to bake (generate manifest files by replacing the variables with values). Lets configure it. 
+**2.a). Bake Artifact** 
+<< Bake Image Here >>  
+  
+Choose the Renderer Engine to Helm2.  
+Name field here actually refers to the release-name of Kubernetes deployment.  
+Namespace is the target K8s namespace to deploy the release.  
+Under **Template Artifact** `Expected Artifact` should be pointed to the artifact defined in the Configuration stage Expected Artifact.  
+Select the Artifact account.  
+**2.b). Produces Artifact** 
+
+<< ProducesArtifact Image Here >>  
+  
